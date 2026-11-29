@@ -11,6 +11,7 @@ results/*/tuning/*/checkpoint.pt
 # modo rápido (MO433_RAPIDO=1): só testa o pipeline
 results/rapido/
 results/smoke/
+results/eurosat_novo
 files.zip
 report/
 docs/
