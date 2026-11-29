@@ -46,13 +46,12 @@ SEEDS = {"small": [0, 1, 2], "large": [0, 1]}
 TEACHER_NAME = "vit_small_patch16_224.dino"     # checkpoint oficial dino_deitsmall16 (Caron et al., 2021)
 TEACHER_RES = 224
 TEACHER_DIM = 384
-# TODO(autores): conferir no artigo do DINO e substituir (Seções 3.3 e 3.4 pedem o custo DO ARTIGO).
-#   Valor atual (2688) = extrapolação do README do repositório do DINO: ViT-S/16, 100 épocas em
-#   8 GPUs V100 = 1,75 dia -> 8 * 1,75 * 24 = 336 GPU-h por 100 épocas; x 8 (800 épocas) = 2688.
-#   Fonte a usar: Caron et al., "Emerging Properties in Self-Supervised Vision Transformers",
-#   ICCV 2021, tabela de tempo e memória (ViT-S/16, "two 8-GPU machines" = 16 GPUs). Conta:
-#   horas_por_100_épocas_com_multi-crop_2x224+10x96 (da tabela) * 8 * 16 = GPU-h das 800 épocas.
-TEACHER_PRETRAIN_GPU_HOURS = 2688.0
+# Custo de pré-treino do professor (Seções 3.3 e 3.4), do artigo do DINO: Caron et al., "Emerging
+#   Properties in Self-Supervised Vision Transformers", ICCV 2021, Tabela 8 (tempo e memória):
+#   ViT-S/16 com multi-crop 2x224+10x96 leva 24,2 h por 100 épocas em duas máquinas de 8 GPUs
+#   (16 GPUs; o tipo de GPU não é informado). O artigo não dá o tempo das 800 épocas do checkpoint;
+#   extrapolando linearmente: 24,2 h * 8 * 16 GPUs = 3097,6 ~ 3100 GPU-h.
+TEACHER_PRETRAIN_GPU_HOURS = 3100.0
 
 # ------------------------------------------------------------------ sondas (Seção 3.6)
 LABEL_FRACTIONS = [0.01, 0.10, 0.50, 1.00]

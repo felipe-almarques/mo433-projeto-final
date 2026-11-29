@@ -388,7 +388,7 @@ def escrever_summary(agg, gaps, diag_agg, cost_df, runs_df, df, bench, tcost, sa
         L += ["## Custo em GPU-horas e ganho por GPU-hora", "",
               f"Cache do professor (one-off, compartilhado por todas as execuções de C): "
               f"{tcost.get('teacher_cache_gpu_hours', float('nan')):.4f} GPU-h nesta máquina. Pré-treino publicado do "
-              f"professor (estimativa, V100): {C.TEACHER_PRETRAIN_GPU_HOURS:.0f} GPU-h.", "", _md(cost_df.round(4)), ""]
+              f"professor (Caron et al., 2021, Tab. 8, extrapolado para 800 épocas em 16 GPUs): {C.TEACHER_PRETRAIN_GPU_HOURS:.0f} GPU-h.", "", _md(cost_df.round(4)), ""]
     if not runs_df.empty:
         tot = runs_df.train_gpu_hours.sum() + tcost.get("teacher_cache_gpu_hours", 0)
         L += [f"GPU-horas totais de treino deste estudo (todas as execuções + cache do professor): {tot:.2f} h.", ""]

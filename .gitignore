@@ -2,6 +2,7 @@
 __pycache__/
 *.pyc
 data/
+
 # artefatos grandes (regeneráveis); tabelas, figuras, logs e summaries são versionados
 results/*/cache/
 results/*/features/
@@ -18,3 +19,4 @@ docs/
 stl10/
 
 REFACTOR.md
+.claude

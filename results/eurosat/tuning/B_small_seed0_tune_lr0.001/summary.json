@@ -13,8 +13,8 @@
   "n_views": 8,
   "params": 700176,
   "feat_dim": 128,
-  "train_seconds": 130.64164200000232,
-  "train_gpu_hours": 0.036289345000000646,
-  "peak_mem_gb": 0.6977715492248535,
-  "final_loss": 19.243667852310907
+  "train_seconds": 138.75469989998965,
+  "train_gpu_hours": 0.03854297219444157,
+  "peak_mem_gb": 0.6743302345275879,
+  "final_loss": 19.265191623142787
 }

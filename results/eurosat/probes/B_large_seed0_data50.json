@@ -12,7 +12,7 @@
       "fraction": 0.01,
       "draw": 0,
       "probe": "knn",
-      "acc": 0.8031481481481482,
+      "acc": 0.8101851851851852,
       "n_train": 216,
       "k": 16
     },
@@ -20,21 +20,21 @@
       "fraction": 0.01,
       "draw": 0,
       "probe": "linear_svm",
-      "acc": 0.7951851851851852,
+      "acc": 0.8125925925925926,
       "n_train": 216
     },
     {
       "fraction": 0.01,
       "draw": 0,
       "probe": "rbf_svm",
-      "acc": 0.8148148148148148,
+      "acc": 0.8248148148148148,
       "n_train": 216
     },
     {
       "fraction": 0.01,
       "draw": 1,
       "probe": "knn",
-      "acc": 0.8012962962962963,
+      "acc": 0.8014814814814815,
       "n_train": 216,
       "k": 16
     },
@@ -42,21 +42,21 @@
       "fraction": 0.01,
       "draw": 1,
       "probe": "linear_svm",
-      "acc": 0.8109259259259259,
+      "acc": 0.8162962962962963,
       "n_train": 216
     },
     {
       "fraction": 0.01,
       "draw": 1,
       "probe": "rbf_svm",
-      "acc": 0.8301851851851851,
+      "acc": 0.8290740740740741,
       "n_train": 216
     },
     {
       "fraction": 0.01,
       "draw": 2,
       "probe": "knn",
-      "acc": 0.8124074074074074,
+      "acc": 0.8137037037037037,
       "n_train": 216,
       "k": 16
     },
@@ -64,21 +64,21 @@
       "fraction": 0.01,
       "draw": 2,
       "probe": "linear_svm",
-      "acc": 0.8227777777777778,
+      "acc": 0.8305555555555556,
       "n_train": 216
     },
     {
       "fraction": 0.01,
       "draw": 2,
       "probe": "rbf_svm",
-      "acc": 0.8346296296296296,
+      "acc": 0.8348148148148148,
       "n_train": 216
     },
     {
       "fraction": 0.1,
       "draw": 0,
       "probe": "knn",
-      "acc": 0.8551851851851852,
+      "acc": 0.8533333333333334,
       "n_train": 2160,
       "k": 20
     },
@@ -86,21 +86,21 @@
       "fraction": 0.1,
       "draw": 0,
       "probe": "linear_svm",
-      "acc": 0.8288888888888889,
+      "acc": 0.8512962962962963,
       "n_train": 2160
     },
     {
       "fraction": 0.1,
       "draw": 0,
       "probe": "rbf_svm",
-      "acc": 0.8703703703703703,
+      "acc": 0.8772222222222222,
       "n_train": 2160
     },
     {
       "fraction": 0.1,
       "draw": 1,
       "probe": "knn",
-      "acc": 0.8537037037037037,
+      "acc": 0.8507407407407407,
       "n_train": 2160,
       "k": 20
     },
@@ -108,21 +108,21 @@
       "fraction": 0.1,
       "draw": 1,
       "probe": "linear_svm",
-      "acc": 0.8366666666666667,
+      "acc": 0.8487037037037037,
       "n_train": 2160
     },
     {
       "fraction": 0.1,
       "draw": 1,
       "probe": "rbf_svm",
-      "acc": 0.8690740740740741,
+      "acc": 0.8666666666666667,
       "n_train": 2160
     },
     {
       "fraction": 0.1,
       "draw": 2,
       "probe": "knn",
-      "acc": 0.8525925925925926,
+      "acc": 0.8540740740740741,
       "n_train": 2160,
       "k": 20
     },
@@ -130,19 +130,63 @@
       "fraction": 0.1,
       "draw": 2,
       "probe": "linear_svm",
-      "acc": 0.8351851851851851,
+      "acc": 0.8540740740740741,
       "n_train": 2160
     },
     {
       "fraction": 0.1,
       "draw": 2,
       "probe": "rbf_svm",
-      "acc": 0.87,
+      "acc": 0.8705555555555555,
       "n_train": 2160
     },
     {
       "fraction": 0.5,
       "draw": 0,
+      "probe": "knn",
+      "acc": 0.8640740740740741,
+      "n_train": 10800,
+      "k": 20
+    },
+    {
+      "fraction": 0.5,
+      "draw": 0,
+      "probe": "linear_svm",
+      "acc": 0.8822222222222222,
+      "n_train": 10800
+    },
+    {
+      "fraction": 0.5,
+      "draw": 0,
+      "probe": "rbf_svm",
+      "acc": 0.8846296296296297,
+      "n_train": 10000
+    },
+    {
+      "fraction": 0.5,
+      "draw": 1,
+      "probe": "knn",
+      "acc": 0.8661111111111112,
+      "n_train": 10800,
+      "k": 20
+    },
+    {
+      "fraction": 0.5,
+      "draw": 1,
+      "probe": "linear_svm",
+      "acc": 0.8811111111111111,
+      "n_train": 10800
+    },
+    {
+      "fraction": 0.5,
+      "draw": 1,
+      "probe": "rbf_svm",
+      "acc": 0.8861111111111111,
+      "n_train": 10000
+    },
+    {
+      "fraction": 0.5,
+      "draw": 2,
       "probe": "knn",
       "acc": 0.8655555555555555,
       "n_train": 10800,
@@ -150,67 +194,23 @@
     },
     {
       "fraction": 0.5,
-      "draw": 0,
-      "probe": "linear_svm",
-      "acc": 0.8716666666666667,
-      "n_train": 10800
-    },
-    {
-      "fraction": 0.5,
-      "draw": 0,
-      "probe": "rbf_svm",
-      "acc": 0.8840740740740741,
-      "n_train": 10000
-    },
-    {
-      "fraction": 0.5,
-      "draw": 1,
-      "probe": "knn",
-      "acc": 0.8683333333333333,
-      "n_train": 10800,
-      "k": 20
-    },
-    {
-      "fraction": 0.5,
-      "draw": 1,
-      "probe": "linear_svm",
-      "acc": 0.8724074074074074,
-      "n_train": 10800
-    },
-    {
-      "fraction": 0.5,
-      "draw": 1,
-      "probe": "rbf_svm",
-      "acc": 0.8859259259259259,
-      "n_train": 10000
-    },
-    {
-      "fraction": 0.5,
-      "draw": 2,
-      "probe": "knn",
-      "acc": 0.8642592592592593,
-      "n_train": 10800,
-      "k": 20
-    },
-    {
-      "fraction": 0.5,
       "draw": 2,
       "probe": "linear_svm",
-      "acc": 0.872037037037037,
+      "acc": 0.8812962962962962,
       "n_train": 10800
     },
     {
       "fraction": 0.5,
       "draw": 2,
       "probe": "rbf_svm",
-      "acc": 0.887962962962963,
+      "acc": 0.8851851851851852,
       "n_train": 10000
     },
     {
       "fraction": 1.0,
       "draw": 0,
       "probe": "knn",
-      "acc": 0.8738888888888889,
+      "acc": 0.8703703703703703,
       "n_train": 21600,
       "k": 20
     },
@@ -218,21 +218,21 @@
       "fraction": 1.0,
       "draw": 0,
       "probe": "linear_svm",
-      "acc": 0.8905555555555555,
+      "acc": 0.8925925925925926,
       "n_train": 21600
     },
     {
       "fraction": 1.0,
       "draw": 0,
       "probe": "rbf_svm",
-      "acc": 0.8877777777777778,
+      "acc": 0.8862962962962962,
       "n_train": 10000
     },
     {
       "fraction": 1.0,
       "draw": 1,
       "probe": "knn",
-      "acc": 0.8738888888888889,
+      "acc": 0.8703703703703703,
       "n_train": 21600,
       "k": 20
     },
@@ -240,21 +240,21 @@
       "fraction": 1.0,
       "draw": 1,
       "probe": "linear_svm",
-      "acc": 0.8905555555555555,
+      "acc": 0.8925925925925926,
       "n_train": 21600
     },
     {
       "fraction": 1.0,
       "draw": 1,
       "probe": "rbf_svm",
-      "acc": 0.8864814814814815,
+      "acc": 0.8874074074074074,
       "n_train": 10000
     },
     {
       "fraction": 1.0,
       "draw": 2,
       "probe": "knn",
-      "acc": 0.8738888888888889,
+      "acc": 0.8703703703703703,
       "n_train": 21600,
       "k": 20
     },
@@ -262,22 +262,22 @@
       "fraction": 1.0,
       "draw": 2,
       "probe": "linear_svm",
-      "acc": 0.8905555555555555,
+      "acc": 0.8925925925925926,
       "n_train": 21600
     },
     {
       "fraction": 1.0,
       "draw": 2,
       "probe": "rbf_svm",
-      "acc": 0.8885185185185185,
+      "acc": 0.8848148148148148,
       "n_train": 10000
     }
   ],
   "diag": {
-    "nmi": 0.635206655906565,
-    "ari": 0.5270831785864888,
-    "emb_std": 0.03570345416665077,
+    "nmi": 0.6371567931606333,
+    "ari": 0.5413103096068224,
+    "emb_std": 0.03599011152982712,
     "emb_std_ref": 0.051031036307982884,
-    "emb_std_ratio": 0.699641958105123
+    "emb_std_ratio": 0.7052592722714729
   }
 }

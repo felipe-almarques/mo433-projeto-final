@@ -1,10 +1,10 @@
-# Resultados — eurosat
+# Resultados — EuroSAT
 
-Gerado automaticamente por `python -m mo433_projeto_final report`. Valores em % de acurácia no teste, média ± desvio sobre todas as execuções (semente x sorteio do subconjunto rotulado).
+Gerado automaticamente por `python -m src.resultados`. Valores em % de acurácia no teste, média ± desvio sobre todas as execuções (semente x sorteio do subconjunto rotulado).
 
 ## Configuração
 
-- Dataset `eurosat`, entrada do aluno 64px, professor `vit_small_patch16_224.dino` @ 224px; K=8 views/imagem; 100 épocas, batch 256, AdamW (lr B=0.002, lr C=0.002, wd=0.05), warm-up 3 épocas + cosseno, bf16.
+- EuroSAT, entrada do aluno 64px, professor `vit_small_patch16_224.dino` @ 224px; K=8 views/imagem; 100 épocas, batch 256, AdamW (lr B=0.002, lr C=0.002, wd=0.05), warm-up 3 épocas + cosseno, bf16.
 - Sementes: {'small': [0, 1, 2], 'large': [0, 1]}; sorteios de subconjunto rotulado por fração: 3.
 - Hardware: {'python': '3.13.7', 'torch': '2.11.0+cu128', 'cuda_available': True, 'cpu_count': 12, 'platform': 'win32', 'gpu': 'NVIDIA GeForce RTX 4060', 'gpu_memory_gb': 8.0, 'cuda': '12.8', 'cudnn': 91900}
 
@@ -16,32 +16,32 @@ k-NN = 95.5% (acaso 10%), std dos embeddings = 0.0382 (ref. 1/sqrt(d) = 0.0510),
 
 | encoder | params (M) | dim | GFLOPs/img | entrada | GPU ms/img (b256 fp16) | CPU ms (b1 fp32) |
 |---|---|---|---|---|---|---|
-| student_small | 0.70 | 128 | 0.070 | 64px | 0.0139 | 2.45 |
-| student_large | 6.28 | 384 | 0.626 | 64px | 0.0565 | 7.49 |
-| teacher | 21.67 | 384 | 9.197 | 224px | 0.5801 | 47.29 |
+| student_small | 0.70 | 128 | 0.070 | 64px | 0.0178 | 1.81 |
+| student_large | 6.28 | 384 | 0.626 | 64px | 0.0557 | 6.37 |
+| teacher | 21.67 | 384 | 9.197 | 224px | 0.5770 | 40.43 |
 
 ## Tabela de resultados — SVM linear
 
 | encoder | 1% rótulos | 10% rótulos | 50% rótulos | 100% rótulos |
 |---|---|---|---|---|
-| A: aleatório (large) | 31.0 ± 1.7 | 45.8 ± 0.7 | 59.1 ± 0.7 | 61.3 ± 0.8 |
-| A: aleatório (small) | 29.5 ± 1.5 | 44.6 ± 1.8 | 49.3 ± 2.0 | 50.0 ± 2.2 |
-| B: VICReg direto (large) | 87.1 ± 0.6 | 88.8 ± 0.5 | 90.1 ± 0.4 | 92.2 ± 0.1 |
-| B: VICReg direto (small) | 78.7 ± 1.1 | 84.3 ± 0.3 | 88.8 ± 0.2 | 89.2 ± 0.1 |
-| C: destilado (large) | 89.3 ± 0.8 | 93.1 ± 0.3 | 94.1 ± 0.3 | 95.8 ± 0.1 |
-| C: destilado (small) | 86.2 ± 1.3 | 90.9 ± 0.8 | 94.2 ± 0.3 | 94.7 ± 0.2 |
-| D: professor ViT-S/16 | 88.8 ± 0.7 | 94.0 ± 0.1 | 95.3 ± 0.2 | 96.7 ± 0.0 |
+| A: aleatório (large) | 34.0 ± 2.0 | 48.5 ± 1.1 | 59.1 ± 0.7 | 61.1 ± 0.7 |
+| A: aleatório (small) | 31.5 ± 1.3 | 44.4 ± 1.9 | 49.0 ± 2.0 | 49.8 ± 2.1 |
+| B: VICReg direto (large) | 86.9 ± 0.8 | 89.7 ± 0.3 | 91.4 ± 0.1 | 92.4 ± 0.0 |
+| B: VICReg direto (small) | 80.2 ± 0.8 | 86.4 ± 0.6 | 88.6 ± 0.1 | 88.9 ± 0.0 |
+| C: destilado (large) | 90.4 ± 1.0 | 94.0 ± 0.4 | 95.5 ± 0.2 | 96.2 ± 0.3 |
+| C: destilado (small) | 87.8 ± 0.8 | 92.7 ± 0.2 | 94.3 ± 0.4 | 94.6 ± 0.3 |
+| D: professor ViT-S/16 | 89.1 ± 0.7 | 94.5 ± 0.1 | 96.5 ± 0.2 | 97.1 ± 0.0 |
 
 ## Tabela de resultados — k-NN
 
 | encoder | 1% rótulos | 10% rótulos | 50% rótulos | 100% rótulos |
 |---|---|---|---|---|
-| A: aleatório (large) | 33.8 ± 1.7 | 43.7 ± 1.3 | 46.2 ± 0.7 | 47.2 ± 0.7 |
-| A: aleatório (small) | 30.8 ± 1.2 | 38.7 ± 0.7 | 41.6 ± 0.3 | 43.0 ± 0.4 |
-| B: VICReg direto (large) | 86.2 ± 0.3 | 90.2 ± 0.4 | 91.0 ± 0.4 | 91.4 ± 0.4 |
-| B: VICReg direto (small) | 80.5 ± 0.6 | 85.6 ± 0.4 | 87.5 ± 0.2 | 88.1 ± 0.1 |
-| C: destilado (large) | 86.6 ± 1.1 | 92.8 ± 0.5 | 94.7 ± 0.3 | 95.2 ± 0.0 |
-| C: destilado (small) | 84.9 ± 0.6 | 91.2 ± 0.4 | 93.0 ± 0.1 | 93.7 ± 0.2 |
+| A: aleatório (large) | 33.8 ± 1.7 | 43.7 ± 1.4 | 46.2 ± 0.7 | 47.2 ± 0.8 |
+| A: aleatório (small) | 30.9 ± 1.2 | 38.7 ± 0.7 | 41.6 ± 0.3 | 43.0 ± 0.5 |
+| B: VICReg direto (large) | 86.4 ± 0.3 | 90.2 ± 0.4 | 91.2 ± 0.3 | 91.5 ± 0.1 |
+| B: VICReg direto (small) | 80.6 ± 0.5 | 85.8 ± 0.3 | 87.5 ± 0.3 | 88.1 ± 0.2 |
+| C: destilado (large) | 87.1 ± 0.9 | 93.0 ± 0.4 | 94.9 ± 0.2 | 95.4 ± 0.2 |
+| C: destilado (small) | 85.5 ± 0.5 | 91.4 ± 0.3 | 93.2 ± 0.2 | 93.7 ± 0.1 |
 | D: professor ViT-S/16 | 85.0 ± 1.3 | 92.5 ± 0.3 | 95.0 ± 0.1 | 95.5 ± 0.0 |
 
 ## Tabela de resultados — SVM RBF
@@ -50,10 +50,10 @@ k-NN = 95.5% (acaso 10%), std dos embeddings = 0.0382 (ref. 1/sqrt(d) = 0.0510),
 |---|---|---|---|---|
 | A: aleatório (large) | 41.8 ± 1.2 | 58.5 ± 0.5 | 64.1 ± 0.3 | 64.0 ± 0.4 |
 | A: aleatório (small) | 36.4 ± 2.0 | 49.8 ± 2.1 | 54.8 ± 1.7 | 54.7 ± 1.6 |
-| B: VICReg direto (large) | 87.9 ± 0.6 | 91.4 ± 0.3 | 92.5 ± 0.5 | 92.5 ± 0.4 |
-| B: VICReg direto (small) | 83.1 ± 0.9 | 87.7 ± 0.4 | 89.6 ± 0.2 | 89.6 ± 0.2 |
-| C: destilado (large) | 91.4 ± 0.2 | 95.5 ± 0.2 | 96.7 ± 0.1 | 96.6 ± 0.2 |
-| C: destilado (small) | 89.3 ± 0.2 | 93.6 ± 0.3 | 94.9 ± 0.2 | 95.0 ± 0.2 |
+| B: VICReg direto (large) | 87.9 ± 0.8 | 91.4 ± 0.3 | 92.3 ± 0.1 | 92.3 ± 0.1 |
+| B: VICReg direto (small) | 82.7 ± 1.0 | 87.7 ± 0.3 | 89.4 ± 0.1 | 89.4 ± 0.2 |
+| C: destilado (large) | 91.5 ± 0.3 | 95.5 ± 0.1 | 96.8 ± 0.1 | 96.7 ± 0.1 |
+| C: destilado (small) | 89.5 ± 0.4 | 93.7 ± 0.2 | 95.0 ± 0.2 | 95.0 ± 0.2 |
 | D: professor ViT-S/16 | 91.4 ± 0.3 | 96.3 ± 0.3 | 97.7 ± 0.1 | 97.7 ± 0.1 |
 
 ## Lacuna C − B (estudo principal)
@@ -62,30 +62,30 @@ k-NN = 95.5% (acaso 10%), std dos embeddings = 0.0382 (ref. 1/sqrt(d) = 0.0510),
 
 | size | fraction | probe | gap | spread | verdict |
 |---|---|---|---|---|---|
-| large | 0.01 | knn | 0.4 | 1.1 | inconclusivo |
-| large | 0.01 | linear_svm | 2.14 | 1.03 | C > B |
-| large | 0.01 | rbf_svm | 3.55 | 0.63 | C > B |
-| large | 0.1 | knn | 2.6 | 0.63 | C > B |
-| large | 0.1 | linear_svm | 4.37 | 0.61 | C > B |
-| large | 0.1 | rbf_svm | 4.17 | 0.33 | C > B |
-| large | 0.5 | knn | 3.69 | 0.51 | C > B |
-| large | 0.5 | linear_svm | 3.96 | 0.5 | C > B |
-| large | 0.5 | rbf_svm | 4.2 | 0.48 | C > B |
-| large | 1.0 | knn | 3.79 | 0.44 | C > B |
-| large | 1.0 | linear_svm | 3.58 | 0.19 | C > B |
-| large | 1.0 | rbf_svm | 4.1 | 0.45 | C > B |
-| small | 0.01 | knn | 4.4 | 0.79 | C > B |
-| small | 0.01 | linear_svm | 7.43 | 1.68 | C > B |
-| small | 0.01 | rbf_svm | 6.22 | 0.9 | C > B |
-| small | 0.1 | knn | 5.65 | 0.56 | C > B |
-| small | 0.1 | linear_svm | 6.56 | 0.83 | C > B |
-| small | 0.1 | rbf_svm | 5.98 | 0.45 | C > B |
-| small | 0.5 | knn | 5.56 | 0.27 | C > B |
-| small | 0.5 | linear_svm | 5.39 | 0.33 | C > B |
-| small | 0.5 | rbf_svm | 5.33 | 0.27 | C > B |
-| small | 1.0 | knn | 5.63 | 0.2 | C > B |
-| small | 1.0 | linear_svm | 5.49 | 0.19 | C > B |
-| small | 1.0 | rbf_svm | 5.4 | 0.26 | C > B |
+| large | 0.01 | knn | 0.72 | 0.92 | inconclusivo |
+| large | 0.01 | linear_svm | 3.5 | 1.29 | C > B |
+| large | 0.01 | rbf_svm | 3.61 | 0.82 | C > B |
+| large | 0.1 | knn | 2.85 | 0.52 | C > B |
+| large | 0.1 | linear_svm | 4.24 | 0.49 | C > B |
+| large | 0.1 | rbf_svm | 4.1 | 0.34 | C > B |
+| large | 0.5 | knn | 3.66 | 0.3 | C > B |
+| large | 0.5 | linear_svm | 4.13 | 0.25 | C > B |
+| large | 0.5 | rbf_svm | 4.48 | 0.19 | C > B |
+| large | 1.0 | knn | 3.82 | 0.27 | C > B |
+| large | 1.0 | linear_svm | 3.8 | 0.25 | C > B |
+| large | 1.0 | rbf_svm | 4.47 | 0.19 | C > B |
+| small | 0.01 | knn | 4.88 | 0.73 | C > B |
+| small | 0.01 | linear_svm | 7.59 | 1.12 | C > B |
+| small | 0.01 | rbf_svm | 6.78 | 1.08 | C > B |
+| small | 0.1 | knn | 5.55 | 0.48 | C > B |
+| small | 0.1 | linear_svm | 6.23 | 0.61 | C > B |
+| small | 0.1 | rbf_svm | 5.99 | 0.35 | C > B |
+| small | 0.5 | knn | 5.74 | 0.32 | C > B |
+| small | 0.5 | linear_svm | 5.74 | 0.39 | C > B |
+| small | 0.5 | rbf_svm | 5.63 | 0.25 | C > B |
+| small | 1.0 | knn | 5.62 | 0.22 | C > B |
+| small | 1.0 | linear_svm | 5.71 | 0.27 | C > B |
+| small | 1.0 | rbf_svm | 5.61 | 0.26 | C > B |
 
 ## Execuções individuais — aluno large (SVM linear, média dos sorteios)
 
@@ -93,58 +93,58 @@ Com só 2 sementes o desvio-padrão é uma estimativa pobre (Seção 2); por iss
 
 | row | seed | 0.01 | 0.1 | 0.5 | 1.0 |
 |---|---|---|---|---|---|
-| A | 0 | 32.45 | 46.14 | 59.67 | 62.04 |
-| A | 1 | 29.59 | 45.52 | 58.45 | 60.65 |
-| B | 0 | 87.29 | 88.9 | 90.39 | 92.33 |
-| B | 1 | 86.95 | 88.62 | 89.81 | 92.07 |
-| C | 0 | 89.3 | 93.02 | 94.22 | 95.91 |
-| C | 1 | 89.21 | 93.23 | 93.9 | 95.67 |
+| A | 0 | 35.43 | 49.33 | 59.62 | 61.8 |
+| A | 1 | 32.6 | 47.65 | 58.49 | 60.48 |
+| B | 0 | 86.8 | 89.56 | 91.36 | 92.44 |
+| B | 1 | 87.09 | 89.87 | 91.43 | 92.43 |
+| C | 0 | 90.59 | 93.97 | 95.46 | 96.0 |
+| C | 1 | 90.3 | 93.94 | 95.59 | 96.46 |
 
 ## Ablação — lacuna C − B (SVM linear) por quantidade de dados não rotulados x tamanho
 
 | fraction | size | pool 50% | pool 100% |
 |---|---|---|---|
-| 0.01 | large | +6.74 ± 1.27 | +2.14 ± 1.03 |
-| 0.01 | small | +13.58 ± 1.73 | +7.43 ± 1.68 |
-| 0.1 | large | +8.88 ± 0.56 | +4.37 ± 0.61 |
-| 0.1 | small | +10.85 ± 0.65 | +6.56 ± 0.83 |
-| 0.5 | large | +6.05 ± 0.28 | +3.96 ± 0.50 |
-| 0.5 | small | +9.38 ± 0.33 | +5.39 ± 0.33 |
-| 1.0 | large | +5.83 ± 0.10 | +3.58 ± 0.19 |
-| 1.0 | small | +9.44 ± 0.25 | +5.49 ± 0.19 |
+| 0.01 | large | +6.51 ± 1.15 | +3.50 ± 1.29 |
+| 0.01 | small | +12.25 ± 0.80 | +7.59 ± 1.12 |
+| 0.1 | large | +7.07 ± 0.46 | +4.24 ± 0.49 |
+| 0.1 | small | +10.40 ± 0.41 | +6.23 ± 0.61 |
+| 0.5 | large | +6.17 ± 0.38 | +4.13 ± 0.25 |
+| 0.5 | small | +9.52 ± 0.29 | +5.74 ± 0.39 |
+| 1.0 | large | +5.87 ± 0.31 | +3.80 ± 0.25 |
+| 1.0 | small | +9.59 ± 0.26 | +5.71 ± 0.27 |
 
 ## Diagnósticos não supervisionados (k-means no teste, k = nº de classes)
 
 | row | size | data_frac | NMI | ARI | std/ref | n |
 |---|---|---|---|---|---|---|
-| A | large | 1.0 | 0.248 ± 0.009 | 0.155 ± 0.010 | 0.09 | 2 |
-| A | small | 1.0 | 0.227 ± 0.023 | 0.144 ± 0.008 | 0.11 | 3 |
-| B | large | 0.5 | 0.652 ± 0.023 | 0.557 ± 0.043 | 0.7 | 2 |
-| B | large | 1.0 | 0.704 ± 0.034 | 0.636 ± 0.071 | 0.72 | 2 |
-| B | small | 0.5 | 0.552 ± 0.008 | 0.432 ± 0.018 | 0.61 | 3 |
-| B | small | 1.0 | 0.638 ± 0.006 | 0.548 ± 0.015 | 0.64 | 3 |
-| C | large | 0.5 | 0.764 ± 0.002 | 0.695 ± 0.001 | 0.57 | 2 |
-| C | large | 1.0 | 0.782 ± 0.001 | 0.703 ± 0.002 | 0.59 | 2 |
-| C | small | 0.5 | 0.709 ± 0.005 | 0.635 ± 0.006 | 0.57 | 3 |
-| C | small | 1.0 | 0.744 ± 0.006 | 0.680 ± 0.008 | 0.54 | 3 |
+| A | large | 1.0 | 0.248 ± 0.010 | 0.155 ± 0.010 | 0.09 | 2 |
+| A | small | 1.0 | 0.227 ± 0.023 | 0.142 ± 0.009 | 0.11 | 3 |
+| B | large | 0.5 | 0.655 ± 0.026 | 0.572 ± 0.044 | 0.7 | 2 |
+| B | large | 1.0 | 0.736 ± 0.017 | 0.698 ± 0.025 | 0.72 | 2 |
+| B | small | 0.5 | 0.563 ± 0.007 | 0.447 ± 0.017 | 0.62 | 3 |
+| B | small | 1.0 | 0.644 ± 0.023 | 0.549 ± 0.032 | 0.64 | 3 |
+| C | large | 0.5 | 0.761 ± 0.007 | 0.686 ± 0.010 | 0.57 | 2 |
+| C | large | 1.0 | 0.791 ± 0.008 | 0.719 ± 0.015 | 0.59 | 2 |
+| C | small | 0.5 | 0.703 ± 0.011 | 0.631 ± 0.024 | 0.56 | 3 |
+| C | small | 1.0 | 0.745 ± 0.014 | 0.677 ± 0.010 | 0.55 | 3 |
 | D | teacher | 1.0 | 0.760 ± 0.000 | 0.712 ± 0.000 | 0.75 | 1 |
 
 ## Custo em GPU-horas e ganho por GPU-hora
 
-Cache do professor (one-off, compartilhado por todas as execuções de C): 0.0291 GPU-h nesta máquina. Pré-treino publicado do professor (estimativa, V100): 2688 GPU-h.
+Cache do professor (one-off, compartilhado por todas as execuções de C): 0.0871 GPU-h nesta máquina. Pré-treino publicado do professor (Caron et al., 2021, Tab. 8, extrapolado para 800 épocas em 16 GPUs): 3100 GPU-h.
 
 | size | label_fraction | gap_C_minus_B_pts | gpu_h_B | gpu_h_C_student | gpu_h_teacher_cache_one_off | gpu_h_teacher_pretrain_published | extra_gpu_h_C_local | extra_gpu_h_C_with_pretrain | pts_per_extra_gpu_h_with_pretrain |
 |---|---|---|---|---|---|---|---|---|---|
-| small | 0.01 | 7.43 | 0.152 | 0.051 | 0.0291 | 2688.0 | -0.0719 | 2687.9281 | 0.0028 |
-| small | 0.1 | 6.5597 | 0.152 | 0.051 | 0.0291 | 2688.0 | -0.0719 | 2687.9281 | 0.0024 |
-| small | 0.5 | 5.3889 | 0.152 | 0.051 | 0.0291 | 2688.0 | -0.0719 | 2687.9281 | 0.002 |
-| small | 1.0 | 5.4877 | 0.152 | 0.051 | 0.0291 | 2688.0 | -0.0719 | 2687.9281 | 0.002 |
-| large | 0.01 | 2.1358 | 0.2711 | 0.1014 | 0.0291 | 2688.0 | -0.1406 | 2687.8594 | 0.0008 |
-| large | 0.1 | 4.3673 | 0.2711 | 0.1014 | 0.0291 | 2688.0 | -0.1406 | 2687.8594 | 0.0016 |
-| large | 0.5 | 3.9568 | 0.2711 | 0.1014 | 0.0291 | 2688.0 | -0.1406 | 2687.8594 | 0.0015 |
-| large | 1.0 | 3.5833 | 0.2711 | 0.1014 | 0.0291 | 2688.0 | -0.1406 | 2687.8594 | 0.0013 |
+| small | 0.01 | 7.5905 | 0.153 | 0.0503 | 0.0871 | 3100.0 | -0.0156 | 3099.9844 | 0.0024 |
+| small | 0.1 | 6.2263 | 0.153 | 0.0503 | 0.0871 | 3100.0 | -0.0156 | 3099.9844 | 0.002 |
+| small | 0.5 | 5.7407 | 0.153 | 0.0503 | 0.0871 | 3100.0 | -0.0156 | 3099.9844 | 0.0019 |
+| small | 1.0 | 5.7099 | 0.153 | 0.0503 | 0.0871 | 3100.0 | -0.0156 | 3099.9844 | 0.0018 |
+| large | 0.01 | 3.4969 | 0.2718 | 0.1021 | 0.0871 | 3100.0 | -0.0826 | 3099.9174 | 0.0011 |
+| large | 0.1 | 4.2438 | 0.2718 | 0.1021 | 0.0871 | 3100.0 | -0.0826 | 3099.9174 | 0.0014 |
+| large | 0.5 | 4.1265 | 0.2718 | 0.1021 | 0.0871 | 3100.0 | -0.0826 | 3099.9174 | 0.0013 |
+| large | 1.0 | 3.7963 | 0.2718 | 0.1021 | 0.0871 | 3100.0 | -0.0826 | 3099.9174 | 0.0012 |
 
-GPU-horas totais de treino deste estudo (todas as execuções + cache do professor): 2.06 h.
+GPU-horas totais de treino deste estudo (todas as execuções + cache do professor): 2.11 h.
 
 Checagem de colapso ao fim de cada treino: 20/20 aprovados.
 
